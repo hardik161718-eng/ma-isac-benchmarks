@@ -40,9 +40,9 @@
 > *Note: On the 10-trial `cuda` run, the surrogate took `5.57 s` to train (`Val MSE: 0.012441`) and `55.34 ms` mean search time vs. `4.32 ms` for the 100k baseline (`0.08x` search speedup, `70.3%` of baseline mean score).*
 
 # Related Repos
-ma-isac-benchmarks: [https://github.com/](https://github.com/)<your-username>/ma-isac-benchmarks
-ma-isac-sim-data: [https://github.com/](https://github.com/)<your-username>/ma-isac-sim-data
-reconfig-array-recon: [https://github.com/](https://github.com/)<your-username>/reconfig-array-recon
+ma-isac-benchmarks: [https://github.com/](https://github.com/)<hardik161718-eng>/ma-isac-benchmarks
+ma-isac-sim-data: [https://github.com/](https://github.com/)<hardik161718-eng>/ma-isac-sim-data
+reconfig-array-recon: [https://github.com/](https://github.com/)<hardik161718-eng>/reconfig-array-recon
 
 # Status
 v0.1: Core prototype scripts and initial baselines are working across the three repositories, with large datasets and checkpoints excluded via `.gitignore`.
