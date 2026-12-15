@@ -10,6 +10,29 @@
 | **Neural Surrogate** | 128 restarts | `0.5964` (`75.8%` of baseline) | `41.31 ms` | `4340.2 ms` | **`26.84x`** |
 
 > *Note: Surrogate optimization achieves a **26.84x** speedup in search/optimization time (`41.31 ms` vs. `1108.65 ms`) while reaching `75.8%` of the 50,000-candidate baseline score on this single-scenario toy run (excluding `4340.2 ms` one-time training time).*
+>
+### Multi-Trial GPU Comparison (`cuda`)
+*10 Trials · 100,000 Candidates · Val MSE: `0.012441` · One-Time Train Time: `5.57 s`*
+
+| Method | Setup | Mean True Score | Score Ratio | Mean Search Runtime | Search Speedup |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Baseline Search** | 100,000 candidates | `0.8513` | `100.0%` | `4.32 ms` | `1.00x` |
+| **Neural Surrogate** | 256 restarts | `0.5986` | `70.3%` | `55.34 ms` | `0.08x` |
+
+## Benchmark Comparison (`CUDA` Multi-Trial & `CPU`)
+
+### Single-Run CPU Reference (`cpu`)
+*1 Trial · 5,000 Candidates*
+
+| Method | Setup | True Score | Score Ratio | Search Runtime | Search Speedup |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Baseline Search** | 5,000 samples | `0.7474` | `100.0%` | `139.26 ms` | `1.00x` |
+| **Neural Surrogate** | 128 restarts | `0.5005` | `67.0%` | `26.20 ms` | `5.32x` |
+
+> **Key Takeaway:** On **CPU**, surrogate-guided gradient optimization achieves a **5.32x** runtime speedup (`26.20 ms` vs. `139.26 ms`) at **67.0%** of the baseline score. On **CUDA**, vectorized batch evaluation of 100k candidates (`4.32 ms`) outperforms sequential gradient-descent restarts (`55.34 ms`), highlighting the crossover point where neural surrogates become advantageous (CPU-constrained deployments or higher-dimensional search spaces).
+
+> *Note: On the 10-trial `cuda` run, the surrogate took `5.57 s` to train (`Val MSE: 0.012441`) and `55.34 ms` mean search time vs. `4.32 ms` for the 100k baseline (`0.08x` search speedup, `70.3%` of baseline mean score).*
+
  
 ## End-to-End Smoke Test (`CUDA (Tesla T4)`)
 
@@ -21,23 +44,7 @@
 ```[cite: 1, 2]
 
 
-## Benchmark Comparison (`CUDA` Multi-Trial & `CPU`)
 
-### Multi-Trial GPU Comparison (`cuda` · 10 Trials · 100,000 Candidates · Val MSE: `0.012441` · Train Time: `5.57 s`)
-
-| Method | Setup | Mean True Score | Mean Runtime | Speedup / Score Ratio |
-| :--- | :--- | :---: | :---: | :---: |
-| **Baseline Search** | 100,000 candidates | `0.8513` | `4.32 ms` | `1.00x` |
-| **Neural Surrogate** | 256 restarts/starts | `0.5986` (`70.3%` of baseline) | `55.34 ms` | `0.08x` |
-
-### Single-Run CPU Reference (`cpu`)
-
-| Method | Setup | True Score | Runtime | Notes |
-| :--- | :--- | :---: | :---: | :--- |
-| **Baseline Search** | 5,000 samples | `0.7474` | `139.26 ms` | Direct evaluation |
-| **Neural Surrogate** | 128 restarts | `0.5005` | `26.20 ms` | Surrogate-guided search |
-
-> *Note: On the 10-trial `cuda` run, the surrogate took `5.57 s` to train (`Val MSE: 0.012441`) and `55.34 ms` mean search time vs. `4.32 ms` for the 100k baseline (`0.08x` search speedup, `70.3%` of baseline mean score).*
 
 # Related Repos
 ma-isac-benchmarks: [https://github.com/](https://github.com/)<hardik161718-eng>/ma-isac-benchmarks
