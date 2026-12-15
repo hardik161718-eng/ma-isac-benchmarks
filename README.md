@@ -43,13 +43,10 @@
 | **[3/3] Recon** (`reconfig-array-recon`) | 25% sampling (`64/256` grid pts), `FieldMLP` | MSE: `0.713284` \| NMSE: `1.4266` | `342.5 ms` | Full-grid spatial field recovery |
 ```[cite: 1, 2]
 
-
-
-
 # Related Repos
-ma-isac-benchmarks: [https://github.com/](https://github.com/)<hardik161718-eng>/ma-isac-benchmarks
-ma-isac-sim-data: [https://github.com/](https://github.com/)<hardik161718-eng>/ma-isac-sim-data
-reconfig-array-recon: [https://github.com/](https://github.com/)<hardik161718-eng>/reconfig-array-recon
+[`ma-isac-benchmarks`](https://github.com/hardik161718-eng/ma-isac-benchmarks)
+[`ma-isac-sim-data`](https://github.com/hardik161718-eng/ma-isac-sim-data)
+[`reconfig-array-recon`](https://github.com/hardik161718-eng/reconfig-array-recon)
 
 # Status
 v0.1: Core prototype scripts and initial baselines are working across the three repositories, with large datasets and checkpoints excluded via `.gitignore`.
